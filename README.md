@@ -4,7 +4,15 @@
 
 ## I’m Dhrumil, Founding Engineer at [NovaChatAI](https://www.novachat.io/).
 
-I build the systems that decide what an AI remembers, which actions it can take and whether a message is safe to retry. I joined NovaChatAI in April 2025 as an intern and earned a promotion three months later.
+I build the systems behind conversational AI. If someone corrects a detail, the next reply should reflect it. If a worker loses its connection mid-send, a retry should never send the same message twice.
+
+### Production results
+
+- **97 seconds → 123 milliseconds** on a PostgreSQL monitoring query after I indexed event timestamps. One baseline compared with the mean of three follow-up runs.
+- **9,000+ queued jobs recovered** after I traced stalled replies across the scheduler, workers and database.
+- **2–3 seconds saved** on affected dashboard actions by moving blocking work into background jobs.
+
+[See the measurements and sample sizes →](https://dhrumilrana25.github.io/#results)
 
 ### What I built
 
@@ -18,17 +26,11 @@ I also build the dashboards teams use to review conversations, manage automation
 
 [**Explore the interactive models →**](https://dhrumilrana25.github.io/#work) &nbsp; [Full stack →](https://dhrumilrana25.github.io/#stack)
 
-### In production
-
-I recovered **9,000+ stalled jobs** and verified that the queue cleared. Moving blocking tasks into workers saved **2–3 seconds** on affected dashboard actions. After I narrowed database queries, production samples went from **109–132 calls per AI reply to about 94**.
-
-[See what changed →](https://dhrumilrana25.github.io/#results)
-
 ## Selected projects
 
 | Project | Question I explored |
 | --- | --- |
-| [**Agentic Cleanse**](https://github.com/dhrumilrana25/Agentic-Cleanse) | Where should a person review a data transformation proposed by AI? I put the approval step between code review and Python execution. |
+| [**Agentic Cleanse**](https://github.com/dhrumilrana25/Agentic-Cleanse) | Describe a CSV cleanup, inspect the pandas steps and approve a validated plan. [Try it on four sample orders](https://dhrumil-cleanse.streamlit.app/). |
 | [**Aegis Federate**](https://github.com/dhrumilrana25/Aegis-Federate) | Can two clients train one model without pooling their records? A Flower simulation combines tabular data and time series. |
 | [**Social link prediction**](https://github.com/dhrumilrana25/Twitter-Scale-Link-Prediction-Engine) | Can random walks help score connections in a sparse graph? The classifier reached **0.8872 ROC AUC** on 3,465 test pairs. [Paper](https://dhrumilrana25.github.io/Link_Prediction_Embeddings.pdf) |
 | [**IoT malware detection**](https://github.com/dhrumilrana25/IoT-Malware-Detection-Network-Analytics) | How much signal survives with just two features? A decision tree reached **95.38% accuracy** on a balanced split of one network capture. |
