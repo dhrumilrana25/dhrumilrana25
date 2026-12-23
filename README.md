@@ -1,18 +1,28 @@
-[![Dhrumil Rana · AI Systems Engineer](cover.svg)](https://dhrumilrana25.github.io/)
+[![Dhrumil Rana · Founding Engineer at NovaChatAI](cover.svg)](https://dhrumilrana25.github.io/)
 
 **[Portfolio](https://dhrumilrana25.github.io/) &nbsp; / &nbsp; [Résumé](https://dhrumilrana25.github.io/Dhrumil_Resume.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhrumil-rana-265316232/) &nbsp; / &nbsp; [Email](mailto:dhrumilrana25@gmail.com)**
 
-## I build conversational AI at [NovaChatAI](https://www.novachat.io/).
+## I’m Dhrumil, Founding Engineer at [NovaChatAI](https://www.novachat.io/).
 
-I joined in April 2025 and became an AI Systems Engineer three months later. I work on the decisions around each model response. What should the system remember? Has this message already gone out? If a worker crashes halfway through a job, where can it safely pick up?
+I build the systems that decide what an AI remembers, which actions it can take and whether a message is safe to retry. I joined NovaChatAI in April 2025 as an intern and earned a promotion three months later.
 
-### Three problems I’ve worked on
+### What I built
 
-* **A queue of 9,000+ stalled jobs.** I traced scheduler runs against worker capacity and database timestamps, restored processing and verified that the backlog cleared.
-* **A slow dashboard.** I moved blocking work into background jobs, cutting 2 to 3 seconds from affected interactions.
-* **Repeated database work.** I narrowed queries and cut unnecessary write responses. Production samples went from 109–132 database calls per AI reply to about 94.
+| System | Engineering decisions | Stack |
+| --- | --- | --- |
+| [**Conversation memory**](https://dhrumilrana25.github.io/#memory) | Find relevant facts, check the original messages and honor corrections and requests to forget. Keep each person’s memories separate. | Python, embeddings, Pinecone, PostgreSQL |
+| [**MCP server**](https://dhrumilrana25.github.io/#mcp) | Give AI clients access to conversations and analytics through the Model Context Protocol. Check account permissions and require human approval before sending. | Python MCP SDK, OAuth, FastAPI |
+| [**Message delivery**](https://dhrumilrana25.github.io/#delivery) | Schedule background work, preserve message order and check for delivery receipts before retrying a job. | Redis, PostgreSQL, Railway |
 
-[Read the case studies →](https://dhrumilrana25.github.io/#work)
+I also build the dashboards teams use to review conversations, manage automations and track payments with **Next.js, TypeScript, React and Tailwind CSS**.
+
+[**Explore the interactive models →**](https://dhrumilrana25.github.io/#work) &nbsp; [Full stack →](https://dhrumilrana25.github.io/#stack)
+
+### In production
+
+I recovered **9,000+ stalled jobs** and verified that the queue cleared. Moving blocking tasks into workers saved **2–3 seconds** on affected dashboard actions. After I narrowed database queries, production samples went from **109–132 calls per AI reply to about 94**.
+
+[See what changed →](https://dhrumilrana25.github.io/#results)
 
 ## Selected projects
 
@@ -28,7 +38,5 @@ I also keep [five machine learning projects](https://github.com/dhrumilrana25/Ma
 ## Background
 
 Before NovaChatAI, I built Python and PostgreSQL features at **Odoo** and automated data processing at **Silent Infotech**. I earned my **M.S. in Data Science** at the University of Texas at Arlington in 2026.
-
-I work mainly with **Python, FastAPI, PostgreSQL, Supabase, TypeScript and Next.js**. My experiments use PyTorch, LangGraph and scikit-learn.
 
 **Open to AI systems, backend and machine learning roles.** [Get in touch →](mailto:dhrumilrana25@gmail.com)
