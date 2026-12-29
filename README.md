@@ -1,18 +1,20 @@
 [![Dhrumil Rana · AI Founding Engineer at NovaChatAI](cover.svg)](https://dhrumilrana25.github.io/)
 
-**[Portfolio](https://dhrumilrana25.github.io/) &nbsp; / &nbsp; [One-page résumé](https://dhrumilrana25.github.io/Dhrumil_Rana_Resume.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhrumil-rana-265316232/) &nbsp; / &nbsp; [Email](mailto:dhrumilrana25@gmail.com)**
+**[Portfolio](https://dhrumilrana25.github.io/) &nbsp; / &nbsp; [Résumé](https://dhrumilrana25.github.io/Dhrumil_Rana_Resume.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhrumil-rana-265316232/) &nbsp; / &nbsp; [Email](mailto:dhrumilrana25@gmail.com)**
 
-## I build the systems behind AI conversations.
+## I build memory and review tools for AI agents.
 
-I’m Dhrumil, **AI Founding Engineer at NovaChatAI**. I own the Python workers that update memory, the MCP server that checks permissions and the Next.js dashboard where people review replies. Previously at **Databricks** and **Accenture**. Based in Arlington, Texas, and open to AI and backend roles.
+I’m Dhrumil, **AI Founding Engineer at NovaChatAI**. I build the Python workers that update conversation memory, the MCP server that checks permissions and the Next.js dashboard where people approve replies. I previously worked at **Databricks** and **Accenture**. I’m based in Arlington, Texas, and open to AI and backend roles.
 
-### What happens when a customer changes their name?
+### A memory update can succeed and still be too late
 
-“Call me Ari” should change the next reply, even if hundreds of older messages say Sam. Our memory jobs could finish successfully and still arrive too late. I changed queue priorities and the way we search long histories. Across the same **388 conversations** on consecutive days, the share of late updates fell from **56.5% to 3.5%**. [See the measurements](https://dhrumilrana25.github.io/#timing)
+If a customer says “Call me Ari” and the very next reply says “Hi, Sam,” a successful database write tells only half the story. I started measuring whether the update finished **before the next reply**.
+
+I prioritized active conversations and filtered out stale records before fetching their source messages. Median processing time fell from **8m 54s to 10.7s**. Across the same 388 conversations on consecutive days, late updates fell from **56.5% to 3.5%**. [See the counts and how I measured them](https://dhrumilrana25.github.io/#timing).
 
 [**Run the retrieval demo →**](https://dhrumilrana25.github.io/#replay) &nbsp; [Read the code](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/retrieval.js) &nbsp; [Check the tests](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/tests/retrieval.test.js)
 
-The demo runs both approaches on 7,020 fictional records. In the correction example, filtering first cuts source lookups to 129. Try removing the supporting message. The system has to leave both names out.
+Try **Forget name** with 25,000 fictional records. Both approaches scan the history. Filtering first checks just 128 source messages, returns the same ordered preferences and leaves both names out of the greeting.
 
 ### Three engineering decisions you can test
 
