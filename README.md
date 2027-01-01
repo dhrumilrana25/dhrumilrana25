@@ -23,12 +23,15 @@ I recovered **9,000+ stalled jobs** and added receipt checks before retries. [Wa
 - **[Which conversation goes first?](https://dhrumilrana25.github.io/#timing)** I prioritized active conversations and changed how workers retrieve history. Median memory processing fell from **534 to 10.7 seconds**. Across the same 388 conversations on consecutive days, the share of updates that missed the next reply fell from **56.5% to 3.5%**.
 - **[What can the model reuse?](https://dhrumilrana25.github.io/#caching)** I moved stable instructions ahead of changing context. Across 393 lookups, cached input rose from **24.75% to 86.74%**. Adjusting for input size, estimated cost per follow-up lookup fell **70.3%**.
 
-## Selected public work
+## [Five decisions you can test](https://dhrumilrana25.github.io/#projects)
 
-- **[Agentic Cleanse](https://github.com/dhrumilrana25/Agentic-Cleanse)** · Describe a CSV cleanup in plain English. Inspect what will change before approving the pandas operations. [Try it](https://dhrumil-cleanse.streamlit.app/).
-- **[Social link prediction](https://github.com/dhrumilrana25/Twitter-Scale-Link-Prediction-Engine)** · Tested graph embeddings on 3,465 pairs and measured 0.8872 ROC AUC. [Read the paper](https://dhrumilrana25.github.io/Link_Prediction_Embeddings.pdf).
-- **[Aegis Federate](https://github.com/dhrumilrana25/Aegis-Federate)** · Two clients train a shared PyTorch model while keeping their examples local.
-- **[Lusor AI contribution](https://github.com/lusor-ai/lusor/pull/116)** · When should an Android agent repeat a tap? [Test both outcomes](https://dhrumilrana25.github.io/#lusor).
+| Project | Try it | Evidence |
+| --- | --- | --- |
+| [**Agentic Cleanse**](https://dhrumilrana25.github.io/cleanse.html) | Approve a cleanup, then change the request. A missing order quantity stays blank. | [Workflow tests](https://github.com/dhrumilrana25/Agentic-Cleanse/blob/main/test_cleaning.py) · [Streamlit](https://dhrumil-cleanse.streamlit.app/) |
+| [**Social link prediction**](https://dhrumilrana25.github.io/graph.html) | Compare two pairs with zero shared neighbors. The classifier scored 0.8872 ROC AUC on 3,465 test pairs. | [Notebook](https://github.com/dhrumilrana25/Twitter-Scale-Link-Prediction-Engine/blob/main/twitter_optimised.ipynb) · [Paper](https://dhrumilrana25.github.io/Link_Prediction_Embeddings.pdf) |
+| [**Lusor for Android**](https://dhrumilrana25.github.io/lusor.html) | The response to a tap goes missing. How do you know if the second 2 landed? | [Merged PR #116](https://github.com/lusor-ai/lusor/pull/116) |
+| [**Aegis Federate**](https://dhrumilrana25.github.io/aegis.html) | Give one client more examples. Watch a shared model parameter move toward that client’s value. | [Client](https://github.com/dhrumilrana25/Aegis-Federate/blob/main/edge_nodes/client.py) · [Server](https://github.com/dhrumilrana25/Aegis-Federate/blob/main/secure_aggregator/server.py) |
+| [**IoT traffic analysis**](https://dhrumilrana25.github.io/traffic.html) | The smaller tree caught 180 more malicious connections and raised 31 more false alarms on one test split. | [Confusion matrices](https://github.com/dhrumilrana25/IoT-Malware-Detection-Network-Analytics/blob/main/Project1.ipynb) |
 
 ## Before NovaChatAI
 
@@ -36,4 +39,4 @@ At **Databricks** I built APIs and incremental data pipelines. At **Accenture** 
 
 Based in **Arlington, Texas**. Open to applied AI and backend engineering roles, including relocation. [Get in touch](mailto:dhrumilrana25@gmail.com).
 
-[More ML projects](https://github.com/dhrumilrana25/Machine-Learning-Projects) · [Python notebooks](https://github.com/dhrumilrana25/Python-Libraries-Tutorial) · [IoT analysis](https://github.com/dhrumilrana25/IoT-Malware-Detection-Network-Analytics)
+[More ML projects](https://github.com/dhrumilrana25/Machine-Learning-Projects) · [Python notebooks](https://github.com/dhrumilrana25/Python-Libraries-Tutorial)
