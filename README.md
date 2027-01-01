@@ -1,22 +1,22 @@
 [![Dhrumil Rana, AI Founding Engineer at NovaChatAI. I built the platform from scratch and run it in production.](profile.png)](https://dhrumilrana25.github.io/)
 
-[**Portfolio**](https://dhrumilrana25.github.io/)  ·  [**Résumé**](https://dhrumilrana25.github.io/Dhrumil_Rana_Resume.pdf)  ·  [**LinkedIn**](https://www.linkedin.com/in/dhrumil-rana-265316232/)  ·  [**Contact**](mailto:dhrumilrana25@gmail.com)
+[**Portfolio**](https://dhrumilrana25.github.io/)  ·  [**3D demo**](https://dhrumilrana25.github.io/reply.html)  ·  [**Résumé**](https://dhrumilrana25.github.io/Dhrumil_Rana_Resume.pdf)  ·  [**LinkedIn**](https://www.linkedin.com/in/dhrumil-rana-265316232/)  ·  [**Contact**](mailto:dhrumilrana25@gmail.com)
 
-I’m the **AI Founding Engineer at NovaChatAI**. I built the platform from scratch and lead engineering. We grew from zero to a **$1M+ annualized revenue run rate**. I own the architecture from the first incoming message to the delivery receipt, including the dashboard people use to review replies.
+I’m the **AI Founding Engineer at NovaChatAI**. I built our messaging platform for creators from scratch and lead engineering. We grew from zero to a **$1M+ annualized revenue run rate**. I own the architecture from the first incoming message to the delivery receipt, including the dashboard people use to review replies.
 
-## What happens between “send” and “sent”?
+## [Inside an AI reply ↗](https://dhrumilrana25.github.io/reply.html)
 
-A worker times out. The message may already be in the customer’s inbox. Would you retry?
+A customer says “Call me Ari.” The database saves the new name, but the next reply still says “Hi, Sam.” What went wrong?
 
-I recovered **9,000+ stalled jobs** and added receipt checks before retries. A timeout alone can’t tell you whether a message arrived. In the [delivery demo](https://dhrumilrana25.github.io/#delivery), try delaying the receipt, then confirm delivery and watch the send count.
-
-I built a [**systems lab**](https://dhrumilrana25.github.io/lab.html) so you can try these decisions yourself. The data is fictional and the examples run in your browser.
+I built a [3D experiment](https://dhrumilrana25.github.io/reply.html#memory/300) to show how a correct update can arrive too late. Turn the orange dial, try the three keys, or change the timing beside the model. The examples use fictional messages.
 
 | Try a failure | What to look for | Read the code |
 | --- | --- | --- |
-| [Remove a source](https://dhrumilrana25.github.io/#replay) | Does an old name come back? Compare two retrieval strategies on 7,020 synthetic records. | [Retrieval tests](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/tests/retrieval.test.js) |
-| [Edit an approved reply](https://dhrumilrana25.github.io/#mcp) | The prior approval belongs to an earlier revision, even if you undo the edit. | [State transitions](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/workflow.js) |
-| [Delay a receipt](https://dhrumilrana25.github.io/#delivery) | See how new evidence resolves the uncertain send without a duplicate. | [Delivery tests](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/tests/workflow.test.js) |
+| [Move the reply deadline](https://dhrumilrana25.github.io/reply.html#memory/300) | At 30 seconds only one design knows about Ari. | [Timing model](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/experiment.js) |
+| [Undo a reviewed edit](https://dhrumilrana25.github.io/reply.html#approval/1) | Undoing a change restores the words. The previous approval stays invalid. | [Revision tests](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/tests/experiment.test.js) |
+| [Delay the receipt](https://dhrumilrana25.github.io/reply.html#delivery/65) | A message may already be in the inbox when a worker times out. | [Delivery workflow](https://github.com/dhrumilrana25/dhrumilrana25.github.io/blob/main/workflow.js) |
+
+I recovered **9,000+ stalled jobs** and added receipt checks before retries. [Walk through a recovery](https://dhrumilrana25.github.io/lab.html#delivery) or [compare two retrieval strategies](https://dhrumilrana25.github.io/lab.html#replay) with 7,020 synthetic records.
 
 ## Two decisions I measured in production
 
